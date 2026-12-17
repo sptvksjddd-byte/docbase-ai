@@ -20,3 +20,6 @@ Optionale lokale mehrsprachige Bedeutungssuche (Beta), WASM, Hybrid-Ranking. Ers
 Separate IndexedDB für Float32-Suchvektoren; Speicherung je Batch, Wiederaufnahme, Inhaltsfingerabdruck, Indexverwaltung im Setup. Automatische Indexierung nach Aktivierung beim PDF-Import. Index nicht im PDF-Backup; kann neu aufgebaut werden.
 
 Tactical UI: dezente Navigation, Suchzugriff, optionaler Vollbildmodus, kompakte Pfeile, Tag-/Nachtmodus. PDF-Import im Setup. Auf iOS praktisch testen.
+
+## 0.23.3
+Kompakte Bibliothek mit Dokumentkarten und Verwaltungsmenü, separate Anzeigenamen, kompakter Kapitelkopf, einmalige Seitenzahl, dezente Lesemodus-Auswahl. Bestehende Datenbanken unverändert.
