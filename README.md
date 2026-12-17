@@ -1,3 +1,2 @@
-DocBase AI 0.12
-
-Originalgrafiken: Zuschnitt weisser Ränder, Querverweise aus erkannten Grafiktexten, Kapitelnavigation und lokale Kapitelmerkliste. Original-Fallback bleibt erhalten. Keine PDFs enthalten. Vor Update Backup erstellen. Kapitelmerkliste ist lokal und nicht Teil des Backups.
+DocBase AI 0.13
+Verbesserte Textblock-Zuordnung, doppelte Titel, farbige Originalfelder (heuristisch), Wischgesten auf Text innerhalb eines Kapitels, Kapitelmerkliste im Backup. Original-Fallback bleibt. Keine PDFs enthalten. Vor Update Backup erstellen.
