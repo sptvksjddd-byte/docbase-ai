@@ -11,3 +11,7 @@ Bildoperatoren schützen Bildbereiche vor horizontaler Teilung; Textzuordnung wi
 
 ## Wischgesten
 Links/rechts blättert in allen Lesemodi, an Kapitelgrenzen zum Nachbarkapitel. Originalseiten ebenfalls. Vertikales Scrollen und Bilddialog bleiben separat. Semantische Suche unverändert.
+
+
+## 0.23
+Optionale lokale mehrsprachige Bedeutungssuche (Beta), WASM, Hybrid-Ranking. Erstdownload erforderlich; Index nur im RAM. Bestehende Stichwortsuche und Datenbank unverändert. iOS-Kompatibilität und Offlinebetrieb nicht geprüft.
