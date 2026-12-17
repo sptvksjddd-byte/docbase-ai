@@ -24,10 +24,13 @@ Tactical UI: dezente Navigation, Suchzugriff, optionaler Vollbildmodus, kompakte
 ## 0.23.3
 Kompakte Bibliothek mit Dokumentkarten und Verwaltungsmenü, separate Anzeigenamen, kompakter Kapitelkopf, einmalige Seitenzahl, dezente Lesemodus-Auswahl. Bestehende Datenbanken unverändert.
 
-## 0.23.5
+## 0.23.5.1
 Gruppierte Einstellungen, Schalter, Index-Soll/Ist-Anzeige, einheitliche Version. Index zurücksetzen löscht nur Vektoren; erneuter Aufbau separat.
 
-Hotfix 0.23.5: Schalterabmessungen gegen globale Checkbox-Regeln abgesichert.
+Hotfix 0.23.5.1: Schalterabmessungen gegen globale Checkbox-Regeln abgesichert.
 
-## 0.23.5 Beta
+## 0.23.5.1 Beta
 Automatik: einfache native PDF-Pfade als SVG für geeignete Bildausschnitte; strenger Pixelvergleich gegen PDF.js, sonst unveränderte Rasterdarstellung. Keine OCR oder allgemeine Raster-Vektorisierung. SVG wird beim Lesen erzeugt, nicht dauerhaft gespeichert. Randgeste links: Vollbild verlassen, Kapitelübersicht oder Bibliothek bzw. zurück zur Leseposition. iOS kann Randgesten selbst übernehmen. Beide Funktionen im Setup abschaltbar. Vor Einsatz auf dem Gerät prüfen.
+
+
+Interactive edge swipe: finger tracking, cancellation, reduced motion setting, PDF icon. Preview uses last available view snapshot or a destination label. iOS testing required.
