@@ -35,17 +35,17 @@ Automatik: einfache native PDF-Pfade als SVG für geeignete Bildausschnitte; str
 
 Interactive edge swipe: finger tracking, cancellation, reduced motion setting, PDF icon. Preview uses last available view snapshot or a destination label. iOS testing required.
 
-## 0.23.5.11
+## 0.23.5.12
 Randgeste mit Pointer Capture und touch-action:none in einer 16 px breiten Zone ab 8 px vom linken Rand. Direkte Transformation ohne Transition beim Ziehen; Animation erst beim Loslassen. iOS-Systemrand bleibt reserviert. Gerätetest erforderlich.
 
-### 0.23.5.11
+### 0.23.5.12
 Kapiteltitel klappen Unterkapitel auf und zu. Rechtes Buchsymbol öffnet die Seite. Kapitelbearbeitung unter Dokument verwalten.
 
-### 0.23.5.11
+### 0.23.5.12
 Doppeltipp-Zoom für Originalseiten und Grafiken, 250 %, animierte Rückkehr und Verschieben im Zoom.
 
 ### Kapitelhierarchie
 Hauptkapiteltitel in der themeabhängigen Akzentfarbe, Unterkapitel in normaler Textfarbe.
 
-## 0.23.5.11
+## 0.23.5.12
 Kapitel ohne Neuaufbau umschalten, kurze Compositor-Animation, keine DOM-Kopie bei Navigation, reduzierte Observer-Arbeit und kein Vollbild-Blur.
