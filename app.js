@@ -39,13 +39,27 @@ for(let b of blocks){if(b.graphic){flush();let a=Math.max(top,b.a-3),end=Math.mi
 }
 // Conservative regional fallback: only split at wide, completely blank horizontal gutters.
 // Keep original pixels for every region; text is reflowed only for verified plain text bands.
+function plainRegion(px,W,a,b,items,S){
+ let outside=0,ink=0;const bullets=items.filter(r=>/^(?:n|▪|■|●|•)$/.test(r.t));
+ for(let y=a;y<b;y++){const line=items.filter(r=>y>=r.y-r.h-3&&y<=r.y+4);for(let x=0;x<W;x++){let k=(y*W+x)*4,R=px[k],G=px[k+1],B=px[k+2];if(px[k+3]<20||Math.min(R,G,B)>=245)continue;ink++;let covered=line.some(r=>x>=r.x-3&&x<=r.x+r.w+3);let coloured=Math.max(R,G,B)-Math.min(R,G,B)>25;let bullet=bullets.some(r=>Math.abs(x-r.x)<S*7&&Math.abs(y-r.y)<S*9);if(coloured&&!bullet)return false;if(!covered&&!bullet)outside++;}}
+ return ink>0&&outside===0;
+}
+function renderNativeLines(lines,section,title){
+ const norm=t=>cleanTitle(t).replace(/\s*[|]\s*/g,' ').replace(/\s+/g,' ').trim().toLowerCase();
+ let p=null,prev=null;for(const l of lines){let arr=l.items.sort((a,b)=>a.x-b.x),t=arr.map(r=>r.t).join(' ');if(norm(t)===norm(title||''))continue;
+ let bullet=/^(?:n|▪|■|●|•)\s+/.test(t),heading=/^\d+(?:\.\d+)+\s*[|I]\s+/.test(t),bold=arr.every(r=>r.bold);if(!p||bullet||heading||bold||prev&&l.y-prev.y>Math.max(...arr.map(r=>r.h))*1.65){p=el(heading?'h3':'p','',section);p.className='reading';if(bullet)p.classList.add('reading-bullet')}else p.append(document.createTextNode(' '));
+ for(let j=0;j<arr.length;j++){let r=arr[j],v=r.t;if(j===0&&bullet)v=v.replace(/^(?:n|▪|■|●|•)\s*/, '');if(!v)continue;if(j&&p.lastChild)p.append(document.createTextNode(' '));if(r.bold){let strong=document.createElement('strong');strong.textContent=v;p.append(strong)}else p.append(document.createTextNode(v))}prev=l;if(heading||bold)p=null;
+ }
+}
 async function regionalReading(page,vp,canvas,section,d,title){
  const W=canvas.width,H=canvas.height,S=vp.scale,ctx=canvas.getContext('2d'),px=ctx.getImageData(0,0,W,H).data;
- const tc=await page.getTextContent();const rows=tc.items.filter(i=>i.str?.trim()).map(i=>{const [x,y]=vp.convertToViewportPoint(i.transform[4],i.transform[5]);return {x,y,w:i.width*S,h:Math.max(4,Math.hypot(i.transform[2],i.transform[3])*S),t:i.str.trim(),rot:Math.abs(i.transform[1])>Math.abs(i.transform[0])*.15}});
+ const tc=await page.getTextContent();const rows=tc.items.filter(i=>i.str?.trim()).map(i=>{const [x,y]=vp.convertToViewportPoint(i.transform[4],i.transform[5]);return {x,y,w:i.width*S,h:Math.max(4,Math.hypot(i.transform[2],i.transform[3])*S),t:i.str.trim(),bold:/bold|black|heavy|demi/i.test(i.fontName+" "+(tc.styles[i.fontName]?.fontFamily||"")),rot:Math.abs(i.transform[1])>Math.abs(i.transform[0])*.15}});
  if(!rows.length)return false;
- const ink=new Uint8Array(H);for(let y=0;y<H;y++)for(let x=0;x<W;x++){let k=(y*W+x)*4;if(px[k+3]>20&&Math.min(px[k],px[k+1],px[k+2])<245){ink[y]=1;break}}
+ const fks=rows.some(r=>/FKS/i.test(r.t)&&(r.y>H*.90||r.y<H*.09));
+ const lo=fks?Math.floor(H*.075):0,hi=fks?Math.ceil(H*.94):H;
+ const ink=new Uint8Array(H);for(let y=lo;y<hi;y++)for(let x=0;x<W;x++){let k=(y*W+x)*4;if(px[k+3]>20&&Math.min(px[k],px[k+1],px[k+2])<245){ink[y]=1;break}}
  // Text boxes protect against splitting descenders or detached glyphs.
- for(const r of rows)ink.fill(1,Math.max(0,Math.floor(r.y-r.h)),Math.min(H,Math.ceil(r.y+3)));
+ for(const r of rows)if(r.y>lo&&r.y<hi)ink.fill(1,Math.max(lo,Math.floor(r.y-r.h)),Math.min(hi,Math.ceil(r.y+3)));
  const bands=[];let start=-1,last=-1;for(let y=0;y<H;y++){if(!ink[y])continue;if(start<0)start=y;else if(y-last>Math.max(12,S*10)){bands.push([start,last+1]);start=y}last=y}if(start>=0)bands.push([start,last+1]);
  if(bands.length<2||bands.length>30)return false;
  // Merge small gaps inside diagrams and preserve captions with the neighbouring graphic.
@@ -56,8 +70,9 @@ async function regionalReading(page,vp,canvas,section,d,title){
  for(let y=a;y<b;y++){const line=items.filter(r=>y>=r.y-r.h-4&&y<=r.y+4);for(let x=0;x<W;x++){const k=(y*W+x)*4,R=px[k],G=px[k+1],B=px[k+2];if(px[k+3]<20||Math.min(R,G,B)>=245)continue;left=Math.min(left,x);right=Math.max(right,x);if(Math.max(R,G,B)-Math.min(R,G,B)>20)colour++;if(!line.some(r=>x>=r.x-5&&x<=r.x+r.w+5))nonText++;}}
  const lines=[];for(const r of items){let l=lines.at(-1);if(l&&Math.abs(l.y-r.y)<Math.max(2,r.h*.25))l.items.push(r);else lines.push({y:r.y,items:[r]})}
  const text=lines.map(l=>l.items.sort((a,b)=>a.x-b.x).map(r=>r.t).join(' ')).join(' ');
- const plain=items.length>0&&!items.some(r=>r.rot)&&nonText===0&&colour===0&&!lines.some(l=>l.items.some((r,i,arr)=>i&&r.x-arr[i-1].x-arr[i-1].w>r.h*1.5));
- if(plain){if(norm(text)===norm(title||''))continue;let e=el('p',text,section);e.className='reading';continue}
+ // Allow small isolated bullet glyphs, but never coloured panels or drawings.
+ const plain=items.length>0&&!items.some(r=>r.rot)&&!lines.some(l=>l.items.some((r,i,arr)=>i&&r.x-arr[i-1].x-arr[i-1].w>r.h*1.8))&&plainRegion(px,W,a,b,items,S);
+ if(plain){renderNativeLines(lines,section,title);continue}
  if(right<left)return false;left=Math.max(0,left-10);right=Math.min(W,right+11);const top=Math.max(0,a-4),bottom=Math.min(H,b+4);let c=el('canvas','',section);c.width=right-left;c.height=bottom-top;c.getContext('2d').drawImage(canvas,left,top,c.width,c.height,0,0,c.width,c.height);c.className='sourcecrop';zoomable(c);
  for(const ref of text.matchAll(/(?:siehe|vgl\.)\s+(?:Punkt|Kapitel)\s+(\d+(?:\.\d+)+)/gi)){let idx=d.chapters.findIndex(ch=>cleanTitle(ch.title).startsWith(ref[1]+' '));if(idx>=0)btn('Siehe Punkt '+ref[1]+' ›',()=>chapter(d,idx),section).className='crossref'}
  }
@@ -66,7 +81,7 @@ async function regionalReading(page,vp,canvas,section,d,title){
 async function ocrDocument(d){if(!confirm('OCR lädt externe Tesseract-Bibliotheken und deutsche Sprachdaten. Nur Seiten ohne ausreichenden Text werden erkannt. Fortfahren?'))return;let pdf,worker;try{const lib=await import('https://cdn.jsdelivr.net/npm/tesseract.js@5.1.1/+esm');worker=await lib.createWorker('deu',1,{logger:m=>status.textContent='OCR: '+m.status+' '+Math.round((m.progress||0)*100)+'%'});pdf=await load(d);let pages=d.pages.slice(),count=0;for(let i=0;i<pages.length;i++){if(pages[i].trim().length>=30)continue;let page=await pdf.getPage(i+1),vp=page.getViewport({scale:1.8}),canvas=document.createElement('canvas');canvas.width=vp.width;canvas.height=vp.height;await page.render({canvasContext:canvas.getContext('2d'),viewport:vp}).promise;let result=await worker.recognize(canvas);pages[i]=result.data.text;count++;canvas.width=0;canvas.height=0;page.cleanup()}await store('readwrite',s=>s.put({...d,pages}));d.pages=pages;status.textContent='OCR abgeschlossen: '+count+' Seiten. Kapitel bleiben unverändert.'}finally{await worker?.terminate();await pdf?.destroy()}}
 async function reader(d,n){localStorage.setItem('docbase-pos-'+d.id,String(n));let token=clear();btn('‹ Kapitel',()=>detail(d));el('h2',`${d.name} – Seite ${n}`);let nav=el('nav','');if(n>1)btn('‹ Zurück',()=>reader(d,n-1),nav);if(n<d.pages.length)btn('Weiter ›',()=>reader(d,n+1),nav);let canvas=el('canvas','');zoomable(canvas);let pdf=await load(d);try{if(token!==epoch)return;let p=await pdf.getPage(n),vp=p.getViewport({scale:1.7});canvas.width=vp.width;canvas.height=vp.height;await p.render({canvasContext:canvas.getContext('2d'),viewport:vp}).promise}finally{await pdf.destroy()}}
 $('query').oninput=()=>{let q=$('query').value.trim().toLocaleLowerCase();if(!q){library();return}clear();el('h2','Suchresultate');let count=0;for(let d of docs)for(let [i,p] of d.pages.entries()){let pos=p.toLocaleLowerCase().indexOf(q);if(pos<0)continue;count++;if(count>100)continue;let a=el('article','');el('h3',`${d.name} · S. ${i+1}`,a);el('p',p.slice(Math.max(0,pos-80),pos+q.length+120),a);btn('Zur Fundstelle',()=>reader(d,i+1),a)}el('p',`${count} Seiten gefunden (max. 100 angezeigt)`)};
-$('home').onclick=library;$('chapnav').onclick=()=>activeDoc?detail(activeDoc):library();$('searchnav').onclick=()=>{$('query').hidden=false;$('query').focus()};$('settings').onclick=()=>{clear();el('h2','Einstellungen');btn('Backup exportieren',()=>$('backup').click());btn('Backup wiederherstellen',()=>$('restore').click());let size=el('select','');for(let n of [15,17,19,21,23]){let o=el('option',n+' px',size);o.value=n}size.value=localStorage.getItem('docbase-font')||'17';size.onchange=()=>{localStorage.setItem('docbase-font',size.value);document.documentElement.style.setProperty('--reading-size',size.value+'px')};el('p','Version 0.14 · Backups enthalten unverschlüsselte PDFs.');btn('Nach Updates suchen',async()=>{if(!navigator.serviceWorker)return;let r=await navigator.serviceWorker.getRegistration();if(r)await r.update();location.reload()});};let engine=null, loadingModel=false, generating=false, activeModel='', history=[];
+$('home').onclick=library;$('chapnav').onclick=()=>activeDoc?detail(activeDoc):library();$('searchnav').onclick=()=>{$('query').hidden=false;$('query').focus()};$('settings').onclick=()=>{clear();el('h2','Einstellungen');btn('Backup exportieren',()=>$('backup').click());btn('Backup wiederherstellen',()=>$('restore').click());let size=el('select','');for(let n of [15,17,19,21,23]){let o=el('option',n+' px',size);o.value=n}size.value=localStorage.getItem('docbase-font')||'17';size.onchange=()=>{localStorage.setItem('docbase-font',size.value);document.documentElement.style.setProperty('--reading-size',size.value+'px')};el('p','Version 0.15 · Backups enthalten unverschlüsselte PDFs.');btn('Nach Updates suchen',async()=>{if(!navigator.serviceWorker)return;let r=await navigator.serviceWorker.getRegistration();if(r)await r.update();location.reload()});};let engine=null, loadingModel=false, generating=false, activeModel='', history=[];
 const models=['Qwen2.5-0.5B-Instruct-q4f16_1-MLC','Qwen2.5-1.5B-Instruct-q4f16_1-MLC','Qwen2.5-3B-Instruct-q4f16_1-MLC'];
 const CHATKEY='docbase-chat-v7';
 function saveChat(){try{localStorage.setItem(CHATKEY,JSON.stringify(history.slice(-40).map(t=>({question:t.question,answer:t.answer,hits:t.hits.map(h=>({id:h.d.id,i:h.i,excerpt:h.excerpt}))}))))}catch(e){status.textContent='Chat konnte nicht gespeichert werden: '+e.message}}
