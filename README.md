@@ -1,3 +1,3 @@
-DocBase AI 0.11
+DocBase AI 0.12
 
-Experimentelle Layoutanalyse mit PDF-Bildoperationen und Rasterprüfung. Bei unsicheren Layouts bleibt die Originalseite sichtbar. Bestehende IndexedDB unverändert. Vor Update Backup erstellen. Keine PDF-Dateien enthalten. iPhone-Test ausstehend.
+Originalgrafiken: Zuschnitt weisser Ränder, Querverweise aus erkannten Grafiktexten, Kapitelnavigation und lokale Kapitelmerkliste. Original-Fallback bleibt erhalten. Keine PDFs enthalten. Vor Update Backup erstellen. Kapitelmerkliste ist lokal und nicht Teil des Backups.
