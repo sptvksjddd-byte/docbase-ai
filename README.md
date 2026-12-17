@@ -1,3 +1,3 @@
-# DocBase AI 0.7
-Update: alle sechs Dateien ersetzen. Vorher Backup exportieren. IndexedDB docbase bleibt unverändert.
-Qwen 1.5B Standard; automatisches Laden nach Einwilligung beim Öffnen des Assistenten. Chat lokal in localStorage (letzte 40 erfolgreiche Antworten, unverschlüsselt, nicht im PDF-Backup). Dokumentwechsel/Neuer Chat löscht den bisherigen Verlauf. Suchranking mit Synonymen und Wortpaaren, keine echte Embedding-Suche. OCR experimentell für Seiten mit weniger als 30 Zeichen, deutsche Sprachdaten, keine automatische Kapitelanalyse aus OCR; Original bleibt unverändert. Externe Bibliotheken/Modelle werden geladen. Offline, OCR, Update und iOS-Laufzeit nicht getestet. Keine vertraulichen Dokumente bis zur Sicherheitsprüfung.
+DocBase AI 0.8
+
+Alle sechs Dateien auf GitHub Pages ersetzen. Bestehende Dokumente bleiben in IndexedDB. Für vorhandene PDFs Neu analysieren wählen. Originalansicht rendert jeweils eine Seite; Lesetext zeigt die vollständige Originalseite darunter. PDF-Lesezeichen und interne PDF-Links werden verwendet, soweit vorhanden. Keine Reglementdatei enthalten. KI und OCR experimentell; Offline und iPhone nicht getestet.
