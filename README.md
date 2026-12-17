@@ -1,3 +1,6 @@
 # DocBase AI – Prototyp 0.1
 Dateien direkt in ein öffentliches GitHub-Repository hochladen. Settings → Pages → Deploy from a branch → main → / (root). Veröffentlichte URL auf dem iPhone in Safari öffnen, Teilen → Zum Home-Bildschirm.
 PDFs werden in IndexedDB lokal gespeichert. Keine PDFs ins Repository hochladen. Backup enthält die vollständigen Dokumente unverschlüsselt. Erste Nutzung benötigt Internet (PDF.js über jsDelivr). Offline-Cache ist vorgesehen, aber nicht auf iOS getestet. Kapitel aus PDF-Lesezeichen oder heuristisch aus nummerierten Zeilen. Originalseiten werden gerendert. Keine OCR, generative KI, semantische Suche, Favoriten oder Ordner in dieser Version. Kein produktiver Sicherheitstest. Bei vertraulichen Unterlagen vor Nutzung externe Abhängigkeiten lokal bündeln und Sicherheitsprüfung durchführen.
+
+## Version 0.2
+Bestehende Datenbank bleibt unverändert. Vor Update Backup exportieren. Dokument öffnen und Neu analysieren wählen (ersetzt manuell bearbeitete Kapitel). Kapitelansicht zeigt zusammenhängende Originalseiten, keine HTML-Rekonstruktion. Erkennung ist heuristisch; KI, OCR, Ordner und Favoriten fehlen weiterhin. PDF.js wird weiterhin extern geladen. Keine vertraulichen PDFs vor Sicherheitsprüfung.
