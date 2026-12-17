@@ -16,5 +16,7 @@ Links/rechts blättert in allen Lesemodi, an Kapitelgrenzen zum Nachbarkapitel. 
 ## 0.23
 Optionale lokale mehrsprachige Bedeutungssuche (Beta), WASM, Hybrid-Ranking. Erstdownload erforderlich; Index nur im RAM. Bestehende Stichwortsuche und Datenbank unverändert. iOS-Kompatibilität und Offlinebetrieb nicht geprüft.
 
-## 0.23.1
+## 0.23.2
 Separate IndexedDB für Float32-Suchvektoren; Speicherung je Batch, Wiederaufnahme, Inhaltsfingerabdruck, Indexverwaltung im Setup. Automatische Indexierung nach Aktivierung beim PDF-Import. Index nicht im PDF-Backup; kann neu aufgebaut werden.
+
+Tactical UI: dezente Navigation, Suchzugriff, optionaler Vollbildmodus, kompakte Pfeile, Tag-/Nachtmodus. PDF-Import im Setup. Auf iOS praktisch testen.
