@@ -23,3 +23,6 @@ Tactical UI: dezente Navigation, Suchzugriff, optionaler Vollbildmodus, kompakte
 
 ## 0.23.3
 Kompakte Bibliothek mit Dokumentkarten und Verwaltungsmenü, separate Anzeigenamen, kompakter Kapitelkopf, einmalige Seitenzahl, dezente Lesemodus-Auswahl. Bestehende Datenbanken unverändert.
+
+## 0.23.4
+Gruppierte Einstellungen, Schalter, Index-Soll/Ist-Anzeige, einheitliche Version. Index zurücksetzen löscht nur Vektoren; erneuter Aufbau separat.
