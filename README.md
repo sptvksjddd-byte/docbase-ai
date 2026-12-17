@@ -34,3 +34,6 @@ Automatik: einfache native PDF-Pfade als SVG für geeignete Bildausschnitte; str
 
 
 Interactive edge swipe: finger tracking, cancellation, reduced motion setting, PDF icon. Preview uses last available view snapshot or a destination label. iOS testing required.
+
+## 0.23.5.2
+Randgeste mit Pointer Capture und touch-action:none in einer 16 px breiten Zone ab 8 px vom linken Rand. Direkte Transformation ohne Transition beim Ziehen; Animation erst beim Loslassen. iOS-Systemrand bleibt reserviert. Gerätetest erforderlich.
